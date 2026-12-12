@@ -4,6 +4,8 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
+import { realpathSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { createTools, callTool, listOfficialChannels, VERSION } from './tools.js';
 
 function zodShape(params) {
@@ -42,7 +44,8 @@ export function buildServer(registry = createTools()) {
   return server;
 }
 
-const isMain = import.meta.url === 'file://' + process.argv[1] || process.argv[1]?.endsWith('mcp-server.js');
+let isMain = false;
+try { isMain = realpathSync(process.argv[1]) === fileURLToPath(import.meta.url); } catch {}
 if (isMain) {
   const server = buildServer();
   await server.connect(new StdioServerTransport());
