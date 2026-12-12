@@ -1,0 +1,31 @@
+{
+  "name": "scam-shield-mcp",
+  "version": "1.0.0",
+  "description": "MCP server + human-in-the-loop Payment Guard agent that stops payment scams in Latin America (Spanish-first). Agent Stack 48.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Alejandro Arana / FinanciLab",
+  "bin": {
+    "scam-shield-mcp": "src/mcp-server.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "mcp": "node src/mcp-server.js",
+    "demo:agent": "node scripts/mcp-agent-demo.js",
+    "sync": "node scripts/sync-pages.js",
+    "test": "node scripts/sync-pages.js && node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agent",
+    "fraud",
+    "scam",
+    "latam",
+    "spanish",
+    "human-in-the-loop"
+  ]
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scam Shield MCP — Payment Guard agent playground</title>
+<meta name="description" content="MCP server + human-in-the-loop agent that stops payment scams in Latin America.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><div class="brand"><span class="logo">🛡️</span><div><b>Scam Shield MCP</b><small>by FinanciLab · Agent Stack 48</small></div></div>
+<nav><a href="#playground">Playground</a><a href="#tools">MCP tools</a><a href="#install">Install</a><a href="https://github.com/alejoetienne/scam-shield-mcp" target="_blank">GitHub</a></nav></header>
+<section class="hero"><h1>Stop payment scams <em>before</em> anyone pays.</h1>
+<p>An <b>MCP server</b> with 8 fraud-defense tools for Latin America (Spanish-first) and <b>Payment Guard</b>, a specialized agent that uses them — and always hands the final decision to a human.</p>
+<div class="stats"><div><b>8</b><span>MCP tools</span></div><div><b>0</b><span>API keys needed</span></div><div><b>100%</b><span>human-approved actions</span></div><div><b>ES/EN</b><span>bilingual output</span></div></div></section>
+<main id="playground" class="grid">
+<section class="card input"><h2>1 · Incoming message</h2>
+<div class="samples" id="samples"></div>
+<label>Message (SMS / WhatsApp / email)<textarea id="text" rows="7"></textarea></label>
+<div class="row"><label>Claimed sender<input id="sender"></label><label>Amount<input id="amount" type="number"></label><label>Currency<input id="currency" placeholder="USD / NIO"></label></div>
+<button id="run" class="primary">▶ Run Payment Guard agent</button>
+<p class="hint">Runs fully in your browser with the same tool code the MCP server exposes. No keys, no data leaves your device.</p></section>
+<section class="card trace"><h2>2 · Agent tool calls <small>(MCP <code>tools/call</code>)</small></h2><ol id="trace"><li class="empty">Pick a sample and run the agent.</li></ol></section>
+<section class="card result"><h2>3 · Verdict &amp; human approval</h2><div id="result" class="empty">—</div></section>
+</main>
+<section id="tools" class="card wide"><h2>MCP tools exposed by <code>scam-shield-mcp</code></h2><div id="toolgrid" class="toolgrid"></div></section>
+<section id="install" class="card wide"><h2>Plug it into any agent</h2>
+<p>Claude Desktop / Cursor / VS Code <code>mcp.json</code>:</p>
+<pre>{
+  "mcpServers": {
+    "scam-shield": { "command": "npx", "args": ["-y", "github:alejoetienne/scam-shield-mcp"] }
+  }
+}</pre>
+<p>Or run locally: <code>git clone https://github.com/alejoetienne/scam-shield-mcp && cd scam-shield-mcp && npm install && npm test && npm run demo:agent</code></p></section>
+<footer>MIT · Built by Alejandro Arana (Blockchain Nicaragua · FinanciLab.com) for Agent Stack 48 · Heuristics are a safety aid, always verify with your institution's official channels.</footer>
+<script type="module" src="app.js"><\/script></body></html>
